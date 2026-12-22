@@ -2,7 +2,7 @@
 
 Public marketing site for [KEWOXING](https://kewoxing.com), a Shenzhen manufacturer of AI camera glasses and related wearables. The site is aimed at importers, retailers, and distributors. It is a static, four-language page (English, 中文, Español, हिन्दी).
 
-This repository is the source of truth for the site. Production hosting is on Vercel, which deploys automatically from `main`.
+This repository is the source of truth for the site. Production hosting is on Cloudflare Pages (project `kewoxing`), which deploys automatically from `main` to https://kewoxing.com. AI agents: read [AGENTS.md](AGENTS.md) before making changes.
 
 ## Local preview
 
@@ -24,7 +24,8 @@ Then open http://127.0.0.1:8080/. Switch language with the control in the header
 | `tools/i18n_check.py` | Confirms every language has the same keys. |
 | `main.js`, `style.css` | Behavior and styles. |
 | `assets/` | Product images and the logo. |
-| `vercel.json` | Static hosting, caching, and security headers. |
+| `vercel.json` | Leftover from the old Vercel hosting; ignored by Cloudflare Pages. |
+| `AGENTS.md` | Instructions for AI coding agents. |
 
 ## Making copy or structure changes
 
@@ -38,10 +39,10 @@ Then open http://127.0.0.1:8080/. Switch language with the control in the header
 3. Rebuild from the repository root. Pass the real production origin when you know it (no trailing slash):
 
    ```bash
-   python3 tools/build.py https://www.example.com
+   python3 tools/build.py https://kewoxing.com
    ```
 
-   If you omit the origin, the build keeps the placeholder `https://YOUR-DOMAIN.com`.
+   If you omit the origin, the build uses `https://kewoxing.com`.
 
 4. Preview locally before you open a pull request.
 
@@ -55,7 +56,7 @@ Every push and pull request runs `.github/workflows/ci.yml`, which checks the tr
 
 The public files still contain configuration placeholders. Fill these in before calling the site finished or sending traffic to production:
 
-- [ ] Rebuild with the real production domain so canonical tags, Open Graph, JSON-LD, `robots.txt`, and the sitemap no longer say `https://YOUR-DOMAIN.com`.
+- [x] Rebuild with the real production domain (`https://kewoxing.com`).
 - [ ] Replace `${WHATSAPP_NUMBER}` in `main.js`, the template footer, and the build script, then rebuild. The contact email is already `Szyskj22@163.com`.
 - [ ] Give the quote form a real submission path (it currently only composes a `mailto:` / WhatsApp link).
 - [ ] Add a privacy policy, terms, and the legal company name and address.

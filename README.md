@@ -1,6 +1,6 @@
-# Yunshang AI
+# KEWOXING
 
-Public marketing site for [Yunshang AI](https://github.com/dsarangi7/Yunshang-AI), a Shenzhen manufacturer of AI camera glasses and related wearables. The site is aimed at importers, retailers, and distributors. It is a static, four-language page (English, 中文, Español, हिन्दी).
+Public marketing site for [KEWOXING](https://kewoxing.com), a Shenzhen manufacturer of AI camera glasses and related wearables. The site is aimed at importers, retailers, and distributors. It is a static, four-language page (English, 中文, Español, हिन्दी).
 
 This repository is the source of truth for the site. Production hosting is on Vercel, which deploys automatically from `main`.
 

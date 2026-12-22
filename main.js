@@ -1,9 +1,8 @@
 /* =========================================================
-   YUNSHANG AI — main.js (dependency-free)
+   KEWOXING: main.js (dependency-free)
    1. i18n engine          4. Product modal + deep links
    2. Eye portal (canvas)  5. Quote form
    3. Glasses reveal       6. Nav, reveals, per-section meta
-   3b. Exploded camera lens
    ========================================================= */
 (function () {
   'use strict';
@@ -56,7 +55,7 @@
   function updateMeta() {
     var title = t('meta.title'), desc = t('meta.desc');
     if (currentModel && dlg && dlg.open) {
-      title = t('products.' + currentModel + '.name') + ' — ' + t('products.' + currentModel + '.cat') + ' | YUNSHANG AI';
+      title = t('products.' + currentModel + '.name') + ': ' + t('products.' + currentModel + '.cat') + ' | KEWOXING';
       desc = t('products.' + currentModel + '.line');
     } else if (currentSection) {
       title = t('meta.sections.' + currentSection + '.t');
@@ -681,7 +680,7 @@
     intro.style.opacity = (1 - smooth(p, 0.02, 0.12)).toFixed(3);
     intro.style.transform = 'translate3d(0,' + (smooth(p, 0.02, 0.12) * -20).toFixed(1) + 'px,0)';
 
-    // Act 2 — glasses emerge from the dark
+    // Act 2: glasses emerge from the dark
     var b = reduce ? smooth(p, 0.4, 0.65) : clamp((p - 0.56) / 0.3);
     var sc = reduce ? 1 : 0.6 + 0.4 * easeOutBack(b);
     stageProduct.style.opacity = (reduce ? b : easeOutCubic(b)).toFixed(3);
@@ -1057,7 +1056,7 @@
 
   function buildSendLinks() {
     var body = inquiryText();
-    var subject = t('quote.mailSubject') + ' — ' + form.elements.name.value.trim();
+    var subject = t('quote.mailSubject') + ': ' + form.elements.name.value.trim();
     $('#mailto-link').href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     var wa = WHATSAPP_NUMBER.replace(/\D/g, '');
     $('#wa-link').href = 'https://wa.me/' + (wa || WHATSAPP_NUMBER) + '?text=' + encodeURIComponent(subject + '\n\n' + body);
@@ -1147,6 +1146,9 @@
   if (yr) yr.textContent = String(new Date().getFullYear());
 
   /* ---------- boot ---------- */
+  // Noto Sans SC / Devanagari load as a non-blocking stylesheet (see index.html)
+  var noto = document.getElementById('noto-fonts');
+  if (noto) noto.media = 'all';
   applyLang(initialLang(), { url: false });
   fromHash();
 })();

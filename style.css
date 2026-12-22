@@ -1,7 +1,9 @@
 /* =========================================================
-   YUNSHANG AI — style.css
+   KEWOXING: style.css
    Obsidian #050608 · Electric blue #3AA6FF→#7BD8FF · Molten gold #F5B942 · Text #EAF2FA
    ========================================================= */
+@font-face { font-family: "Space Grotesk"; font-style: normal; font-weight: 300 700; font-display: swap; src: url("assets/fonts/space-grotesk-latin-wght-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("assets/fonts/inter-latin-wght-normal.woff2") format("woff2"); }
 :root {
   --bg: #050608;
   --bg-2: #0a0d13;
@@ -17,15 +19,15 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
   --radius: 20px;
-  --f-display: "Space Grotesk", "Noto Sans SC", "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --f-body: "Inter", "Noto Sans SC", "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-display: "Space Grotesk", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Noto Sans Devanagari", "Nirmala UI", "Kohinoor Devanagari", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-body: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Noto Sans Devanagari", "Nirmala UI", "Kohinoor Devanagari", system-ui, -apple-system, "Segoe UI", sans-serif;
   --track: -0.025em;
   --lh: 1.6;
   --nav-h: 68px;
   --plate: radial-gradient(120% 90% at 50% 40%, #f7fafc 0%, #dde5ed 58%, #b4c1cf 100%);
 }
-:lang(zh) { --f-display: "Noto Sans SC", "Space Grotesk", system-ui, sans-serif; --f-body: "Noto Sans SC", "Inter", system-ui, sans-serif; --track: 0; --lh: 1.75; }
-:lang(hi) { --f-display: "Noto Sans Devanagari", "Space Grotesk", system-ui, sans-serif; --f-body: "Noto Sans Devanagari", "Inter", system-ui, sans-serif; --track: 0; --lh: 1.8; }
+:lang(zh) { --f-display: "Space Grotesk", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; --f-body: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; --track: 0; --lh: 1.75; }
+:lang(hi) { --f-display: "Space Grotesk", "Noto Sans Devanagari", "Nirmala UI", "Kohinoor Devanagari", system-ui, sans-serif; --f-body: "Inter", "Noto Sans Devanagari", "Nirmala UI", "Kohinoor Devanagari", system-ui, sans-serif; --track: 0; --lh: 1.8; }
 :lang(es) { hyphens: auto; }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -100,8 +102,8 @@ p { margin: 0 0 1em; }
   border: 0; background: transparent; color: var(--muted); font: 500 .8rem/1 var(--f-body);
   padding: 7px 10px; border-radius: 999px; cursor: pointer; transition: color .3s, background .3s; white-space: nowrap;
 }
-.lang-switch button[lang="zh-Hans"] { font-family: "Noto Sans SC", sans-serif; }
-.lang-switch button[lang="hi"] { font-family: "Noto Sans Devanagari", sans-serif; }
+.lang-switch button[lang="zh-Hans"] { font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; }
+.lang-switch button[lang="hi"] { font-family: "Noto Sans Devanagari", "Nirmala UI", sans-serif; }
 .lang-switch button:hover { color: var(--text); }
 .lang-switch button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
 .nav-burger { display: none; background: none; border: 1px solid var(--line); color: var(--text); width: 44px; height: 44px; border-radius: 12px; align-items: center; justify-content: center; cursor: pointer; }
@@ -462,6 +464,10 @@ table.cmp { width: 100%; min-width: 1040px; border-collapse: collapse; font-size
 .spec-list li { position: relative; padding: 9px 0 9px 22px; border-bottom: 1px solid var(--line); font-size: .93rem; color: #d5e0ea; }
 .spec-list li::before { content: ""; position: absolute; left: 2px; top: 1.05em; width: 8px; height: 8px; border-radius: 50%; background: var(--grad); box-shadow: 0 0 10px rgba(58, 166, 255, .6); }
 @media (max-width: 760px) { .dlg-grid { grid-template-columns: 1fr; } .dlg-media { aspect-ratio: 16 / 9; } }
+
+/* Fallback for browsers without native <dialog> support */
+.product-dialog[open]:not(:modal) { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); margin: 0; z-index: 300; box-shadow: 0 0 0 100vmax rgba(2, 3, 5, .7); animation: none; }
+.noscript { position: fixed; left: 0; right: 0; bottom: 0; z-index: 400; margin: 0; padding: 12px 20px; background: var(--gold); color: #111; text-align: center; font-weight: 600; }
 
 /* Image placeholders (shown only if a render file is missing) */
 .ys-img.is-placeholder { opacity: .85; }

@@ -12,7 +12,7 @@ import html, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', 'site')) if os.path.isdir(os.path.join(HERE, '..', 'site')) else os.getcwd()
-SITE = (sys.argv[1] if len(sys.argv) > 1 else 'https://YOUR-DOMAIN.com').rstrip('/')
+SITE = (sys.argv[1] if len(sys.argv) > 1 else 'https://kewoxing.com').rstrip('/')
 
 src = open(os.path.join(ROOT, 'translations.js'), encoding='utf-8').read()
 start = src.index('{', src.index('YS_I18N'))
@@ -162,7 +162,7 @@ PROP_NAMES = {'camera': 'Camera', 'video': 'Video', 'battery': 'Battery', 'water
 
 def jsonld():
     org = {
-        '@type': 'Organization', '@id': f'{SITE}/#org', 'name': 'YUNSHANG AI', 'alternateName': 'Yunshang AI',
+        '@type': 'Organization', '@id': f'{SITE}/#org', 'name': 'KEWOXING', 'alternateName': ['Kewoxing', 'kewoxing.com'],
         'url': f'{SITE}/', 'logo': f'{SITE}/assets/logo.svg', 'description': EN['about']['statement'],
         'email': 'Szyskj22@163.com',
         'address': {'@type': 'PostalAddress', 'addressLocality': 'Shenzhen', 'addressRegion': 'Guangdong', 'addressCountry': 'CN'},
@@ -172,7 +172,7 @@ def jsonld():
                           'availableLanguage': ['English', 'Chinese', 'Spanish', 'Hindi']}],
         'knowsAbout': ['AI smart glasses', 'Bluetooth audio glasses', 'OEM manufacturing', 'ODM manufacturing'],
     }
-    site = {'@type': 'WebSite', '@id': f'{SITE}/#website', 'url': f'{SITE}/', 'name': 'YUNSHANG AI',
+    site = {'@type': 'WebSite', '@id': f'{SITE}/#website', 'url': f'{SITE}/', 'name': 'KEWOXING',
             'description': EN['meta']['desc'], 'inLanguage': ['en', 'zh', 'es', 'hi'], 'publisher': {'@id': f'{SITE}/#org'}}
     graph = [org, site]
     for m in MODELS:
@@ -189,7 +189,7 @@ def jsonld():
             'name': p['name'], 'model': p['name'], 'category': p['cat'],
             'description': f"{p['name']} — {p['cat']}. {p['line']}",
             'image': f'{SITE}/assets/{IMG[m]}',
-            'brand': {'@type': 'Brand', 'name': 'YUNSHANG AI'},
+            'brand': {'@type': 'Brand', 'name': 'KEWOXING'},
             'manufacturer': {'@id': f'{SITE}/#org'},
             'additionalProperty': props,
         })
